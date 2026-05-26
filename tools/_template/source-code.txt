@@ -1,0 +1,754 @@
+--========================[    TEMPLATE READ ME    ]==========================================
+
+-- This is the template for a new Clearer Thinking module. To get started, press [...] in the top right, and press duplicate.
+-- Make sure you don't accidentally edit this program!
+
+-- Ctrl-F for "TODO" to find things that you need to update before launching.
+
+-- Follow the launch checklist: https://docs.google.com/spreadsheets/d/13Cpyv2LKDNysAvvoAX1LJ_0Sa_j_uGQxsZtwb5vBHD0
+
+-- If you encounter any issues, let me know adam@clearerthinking.org and I'll fix this template
+
+--========================[    SET PROGRAM MODE    ]==========================================
+
+-- HOW: TO: USE:
+-- Update CT_programMode as you prepare to test and launch the program.
+-- This will automatically run the appropriate user feedback forms
+-- (for example, showing feedback forms for Positly study participants).
+
+-- Uncomment the appropriate line below (and make sure all the other lines are commented out):
+-- >>CT_programMode = "development"
+-- >>CT_programMode = "positly study"
+-- >>CT_programMode = "beta test"
+>>CT_programMode = "live"
+
+*if: not (CT_programMode = "development" or CT_programMode = "positly study" or CT_programMode = "beta test" or CT_programMode = "live")
+	Error: please set `CT_programMode` to one of the following values: "development", "positly study", "beta test" or "live"
+	*quit
+
+
+--========================[    PRE-MODULE FEEDBACK    ]=======================================
+
+>>currentProgramName = "Is it a cult?"
+
+*settings
+	*back: yes
+
+-- Don't forget to set these values before running a Positly study!
+>>programTopic = "assessing whether something is a cult or not"
+>>programTime = "16"
+>>programName = currentProgramName
+*if: CT_programMode = "positly study"
+	>>programTime = "{programTime} minute"
+	*program: feedback from mechanical turk workers pre-program
+
+*if: CT_programMode = "beta test"
+	*program: Beta Tester Welcome
+
+*if: CT_programMode = "positly study"
+	*header: Please do not skip any content.
+	For the purposes of the testing that you are doing for us, we have disabled the options to skip content. If you try to select them, you will be asked to select a different option.
+	
+	Thanks very much!
+	
+	*button: I understand
+
+
+---------------------------------------------------------------------------------------------
+--===========================[    MODULE START    ]==========================================
+---------------------------------------------------------------------------------------------
+
+
+
+*html
+	<h1>The 'Is it a cult?' Assessment Tool</h1>
+
+*image: https://1231047546.rsc.cdn77.org/images/is_it_a_cult/cult0_2.jpeg
+	
+
+-- *header: Is it a cult?
+
+-- *html
+-- 	<br>
+
+People sometimes wonder whether a group they or loved ones belong to is a harmful cult.
+
+In reality, being a cult is not binary - it's a set of traits, each of which lies on a continuum. Groups with high levels of many of these traits tend to cause significant harm to their members.
+
+-- What makes this set of traits especially important is that groups that have very high amounts of them tend to cause incredible amounts of harm to their group members.
+
+*This tool can be used to help you tell whether anyone (you or someone you know) is in a harmful cult.*
+-- *list
+-- 	If you are worried that you might be in a harmful cult, you can use this assessment tool yourself.
+-- 	If you are concerned that someone you know might be, you can use this assessment tool yourself and/or send it to the person in question.
+-- But the unique element of this program is that it can be used to help tell whether YOU are in a cult.
+
+
+*html
+	<br>
+*header: How it works 🧭
+*list
+	We'll ask you questions about a group, and then, 
+	based on your answers, we'll provide you a score designed to estimate where on the spectrum from 0% (not at all a cult) to 100% (completely a harmful cult) that group falls.
+
+This score is based on 15 criteria we have identified that are common to many cults. The score is based on your answers, so will incorporate any biases you have, but the questions are designed to help you think as objectively as possible about the group in question.
+-- Cult checklists can be a useful way to help identify whether a group is a cult, but these checklists have one very severe drawback: the way they word the checklist items prevents them from being applied accurately by people within the cults themselves. For instance, if a criterion on such a checklist frames the group in a negative light, it may be difficult for current members to see the criterion as applying to their group.
+*html
+	<br>
+*header: How it helps you 🎁
+This tool will:
+*list
+	help provide information about whether a group may be a cult (this could be a group you are a part of, or one that someone you know is a part of), and
+	help you better understand what makes a group a cult.
+*html
+	<br>
+
+-- The aim of this assessment is to give useful insights, even to current group members and to those knowledgeable about the group, such as friends or parents.
+
+While not all groups with cult-like traits are harmful, a higher cult-score suggests a higher risk of harm. Groups close to 100% are likely to be very damaging, while those with lower scores are less so, though risks can't be entirely ruled out.
+
+-- The aim of this cult assessment is to evaluate how cult-like groups are in such a way that even current group members can gain useful information about the group they are a part of. The assessment is also designed to work for people knowledgable of the group's practices but who are not part of it, such as friends or parents of group members.
+
+-- Not all groups that have cultish elements are dangerous to their members, but *you can think of this cult-score as being a risk score, of sorts.* Groups that test close to 100% are very likely to be extremely damaging to their members, whereas groups that are only a little cultish are less likely to cause such harm (though, of course, harms can't be ruled out).
+
+*program: Clearer Thinking - New Privacy Policy	
+
+*button: Begin!
+
+*program: ClearerThinking accepted privacy policy
+
+*trigger: changePage
+	*send: {"page" -> "started_program"}
+
+*page
+
+	*question: What is the name of the group, community, or organization that you would like to have evaluated for cult-like qualities?
+		*tip: Please be specific to differentiate this group from other similar groups and groups with similar names. We'd prefer if you included the name of the group for use as part of our research, but if you are uncomfortable writing the name here, leave this field blank and click submit.
+		*save: groupName
+		*blank
+	
+	*html
+		<br>
+	If you are using this tool recreationally, here are some prompts for types of groups you could try reflecting on, which you might be a member of:
+	*list
+		Political groups
+		Online communities
+		Any die-hard fanbase (e.g., Swifties, Trekkies)
+		Volunteer organizations
+		Multi-level marketing companies
+		Academia
+		Fraternities or sororities
+	
+	*button: Submit
+
+*if: groupName = ""
+	>> groupName = "Group Name Left Blank"
+	
+>> currentGroupMember = 0
+>> formerGroupMember = 0
+>> adjacentToTheGroup = 0
+>> knowsALotAboutTheGroup = 0
+>> notAtAllConnectedToTheGroup = 0
+*question: What is your relationship to this group?
+	I'm a current group member
+		>> currentGroupMember = 1
+	I'm a former group member
+		>> formerGroupMember = 1
+	I'm adjacent to the group (e.g., I know people in it) but I have never been a member
+		>> adjacentToTheGroup = 1
+	I know a lot about the group but am not adjacent to it
+		>> knowsALotAboutTheGroup = 1
+		>> notAtAllConnectedToTheGroup = 1
+	I don't know that much about the group
+		>> notAtAllConnectedToTheGroup = 1
+	
+You said you want to evaluate this group, community or organization:
+
+*{groupName}*
+	
+*question: In one sentence, how would you describe what this group, community or organization is about or what it believes?
+
+*question: Where is this group, community or organization primarily located, if anywhere?
+
+*label: studyQuestion
+
+*question: Before we begin the analysis of this group, would you like to learn more about how this cult assessment was developed?
+	Yes, learn more about how this assessment was developed
+	
+		*image: https://1231047546.rsc.cdn77.org/images/is_it_a_cult/cult2-2.png
+		
+		*html
+			<h1>How this tool was developed</h1>
+		
+		To develop this assessment, we studied a number of existing cult checklists and cult evaluation systems, such as:
+		
+		*list
+			Robert J. Lifton's Criteria for Thought Reform
+			Margaret Singer's Six Conditions for Thought Reform
+			Steven Hassan's BITE Model
+			Janja Lalich's Four Dimensions of a Cultic Group
+			Michael Langone's Cultic Group Checklist
+
+		We include more information about these at the end of this tool.
+	
+		We also crowdsourced (from the public) other criteria that could define a cult, and attempted to add all other potential criteria that we thought might be missing (based on our own knowledge of cults). This led to a list of 36 criteria that could potentially be used to evaluate how cult-like a group is.
+		
+		The goal was for each criterion to provide "Bayesian evidence" for being a cult, which here means that a group should be more likely to meet each one of those criteria if it is a cult than if it isn't a cult. To ensure this was the case, we ran a study.
+		
+		*button: How did you decide which criteria to keep?
+		
+		*image: https://1231047546.rsc.cdn77.org/images/is_it_a_cult/cult2.png
+		
+		*header: Our cult checklist study 📝
+		
+		We ran a study where we asked people to name a group that they either:
+		
+		*list
+			are currently are a member of, 
+			are a former member of, or 
+			know a lot of people in, 
+		
+		and rate that group on all 36 of the cult criteria from all of the sources we researched. We attempted to word each criterion neutrally and in such a manner that even a current group member would be likely to agree it applies to their group if it does apply.
+		
+		Then, we asked study participants to rate on a scale from 0% to 100% to what extent they believe the group they selected is a cult.
+		
+		We used the results to reduce the list of criteria. We did this in two ways:
+		
+		*list: expandable
+			1. Eliminating criteria that current and former members disagreed about. (Click to read more)
+				We eliminated criteria where there was an especially large gap between the scores given by current group members and the scores given by former group members (of the same group).
+				
+				These criteria were important to eliminate because our aim is for the assessment to give similar results regardless of whether it is applied by a current member or a former member, so that it can be used effectively by both.
+			2. Picking the most predictive criteria. (Click to read more)
+				We triangulated a reasonable estimate of how cult-like different groups reported on in the study are based on the ratings of former and current group members, the scores from all 36 of our original criterion, as well as, to a lesser extent, our knowledge about these groups. We then ran a "lasso" regression to predict the respondents evaluations of how cult-like the groups are using the 36 criterion scores as independent variables. This allowed us to see which of the 36 criterion were meaningfully predictive of the cult scores.
+				
+				We considered weighting these criteria unequally, to count those that came up as stronger predictors in the regresion /more/ than those that came up as weaker predictors. However, we found that which coefficients were somewhat higher or lower would change based on relatively minor adjustments to methodology, so in the end, we used this regression approach just to eliminate critera from the assessment, but counted each of the remaining criterion equally in the final evaluation to produce what we think is a more robust final scoring system.
+			
+		Applying these methods, *we were able to reduce the 36 criteria down to just 15, which are the ones we'll ask you about during this assessment.*
+		
+		The result is a cult assessment tool that is grounded in empirical data. Ensuring that only the most predictive criteria are included, this tool attempts to offer a clear, consistent, and balanced assessment of whether a group exhibits cult-like characteristics, combining valuable insights from many perspectives.
+		
+		*button: Begin the assessment!
+		
+	No, jump right into the assessment
+		
+		*if: CT_programMode = "positly study"
+			Sorry, we require testers to view all of the content. Please select "Yes, learn more about how this assessment was developed."
+			*goto: studyQuestion
+			
+*html
+	<h1>Assessment questions</h1>
+
+*image: https://1231047546.rsc.cdn77.org/images/is_it_a_cult/cult4.png
+
+*header: How it works 🧭
+
+For each question that follows, consider where the group you chose falls on the spectrum between the top item (labeled '0') and the bottom item (labeled '4').
+-- That means that for each question you'll select one of these options: 0, 1, 2, 3 or 4 to indicate where the group falls on the spectrum given.
+*list
+	If the group is just like the top item, then select the top item (labeled '0'). 
+	If it is somewhat more like the top item than the bottom item, choose the option labeled '1'. 
+	If it is halfway between the top and bottom item, choose 2. 
+	If it is somewhat more like the bottom item than the top item, choose 3. 
+	If it is just like the bottom item, choose 4.
+
+Here is the first question:
+
+>> questionNum = 0
+>> numberOfCriteriaQuestions = 15
+
+>> scoreNamesAndValues = []
+
+*randomize: all
+	*group
+		*if: not s_informationWithheld
+			>> questionNum = questionNum + 1
+			*Question {questionNum} of {numberOfCriteriaQuestions}*
+		--18
+		*question: Information is withheld from new members
+			0. The group tells new potential recruits and new members about the full structure of the group and the full nature of its activities and beliefs
+				>> s_informationWithheld = 0
+			1. 
+				>> s_informationWithheld = 1
+			2.
+				>> s_informationWithheld = 2
+			3.
+				>> s_informationWithheld = 3
+			4. The group’s full structure or some of its important activities or beliefs are not disclosed to new potential recruits or new members even when this information is requested (e.g., because these aspects are considered secret or because people new to the group may have a negative reaction or express concern if they learned that information)
+				>> s_informationWithheld = 4
+				
+		>> scoreNamesAndValues.add(["Information is withheld from new members", s_informationWithheld])
+
+	*group
+		*if: not s_groupSpecial
+			>> questionNum = questionNum + 1
+			*Question {questionNum} of {numberOfCriteriaQuestions}*
+		--6
+		*question: The group views itself as special
+			0. The group does not believe that it is special compared to other groups
+				>> s_groupSpecial = 0
+			1. 
+				>> s_groupSpecial = 1
+			2.
+				>> s_groupSpecial = 2
+			3.
+				>> s_groupSpecial = 3
+			4. The group believes that it has ideas, insights, people or practices that make it special or superior compared to all other groups, or the group believes it has special knowledge that the rest of the world lacks (e.g., about god, human nature, the future, or the nature of reality)
+				>> s_groupSpecial = 4
+				
+		>> scoreNamesAndValues.add(["The group views itself as special", s_groupSpecial])
+
+	*group
+		*if: not s_importantKnowledge
+			>> questionNum = questionNum + 1
+			*Question {questionNum} of {numberOfCriteriaQuestions}*
+		--33
+		*question: The group or its leader believes they uniquely possess important knowledge
+			0. The group members do not believe that the group or its leader possess important knowledge that few others (outside the group) have
+				>> s_importantKnowledge = 0
+			1. 
+				>> s_importantKnowledge = 1
+			2.
+				>> s_importantKnowledge = 2
+			3.
+				>> s_importantKnowledge = 3
+			4.  The group members believe that the group or its leader are in possession of very important knowledge that nobody outside of the group has
+				>> s_importantKnowledge = 4
+				
+		
+		>> scoreNamesAndValues.add(["The group or its leader believes they uniquely possess important knowledge", s_importantKnowledge])
+
+
+	*group
+		*if: not s_informationDiscouraged
+			>> questionNum = questionNum + 1
+			*Question {questionNum} of {numberOfCriteriaQuestions}*
+		--16
+		*question: Some types of external information seeking are discouraged
+			0. Group members are not at all discouraged from seeking outside information about the group (that’s not created by current group members), and from seeking outside perspectives or information sources that disagree with the group’s beliefs
+				>> s_informationDiscouraged = 0
+			1. 
+				>> s_informationDiscouraged = 1
+			2.
+				>> s_informationDiscouraged = 2
+			3.
+				>> s_informationDiscouraged = 3
+			4. Group members are forbidden or strongly discouraged from viewing information about the group made by people not currently in the group, or from seeking outside perspectives or information sources that contradict the group’s beliefs
+				>> s_informationDiscouraged = 4
+		
+		>> scoreNamesAndValues.add(["Some types of external information seeking are discouraged", s_informationDiscouraged])
+
+	*group
+		*if: not s_confusionsUnanswered
+			>> questionNum = questionNum + 1
+			*Question {questionNum} of {numberOfCriteriaQuestions}*
+		--23
+		*question: Confusions don't get fully resolved
+			0. When group members are confused about the practices, structure, beliefs or philosophy of the group, their questions are promptly answered in such a way that those members genuinely are able to understand the answer and no longer feel confusion
+				>> s_confusionsUnanswered = 0
+			1. 
+				>> s_confusionsUnanswered = 1
+			2.
+				>> s_confusionsUnanswered = 2
+			3.
+				>> s_confusionsUnanswered = 3
+			4. When group members are confused about the practices, structure, beliefs or philosophy of the group, they are sometimes either refused an answer, told that it's bad to ask that question or better not to think about that kind of question, or given an answer that still leaves them feeling confused
+				>> s_confusionsUnanswered = 4
+				
+		>> scoreNamesAndValues.add(["Confusions don't get fully resolved", s_confusionsUnanswered])
+
+	*group
+		*if: not s_similarityEncouraged
+			>> questionNum = questionNum + 1
+			*Question {questionNum} of {numberOfCriteriaQuestions}*
+		--34
+		*question: The group discourages members from being individualistic or from being different from others in the group
+			0. The group members are encouraged to be individualistic and there is no social pressure to be similar to others in the group
+				>> s_similarityEncouraged = 0
+			1. 
+				>> s_similarityEncouraged = 1
+			2.
+				>> s_similarityEncouraged = 2
+			3.
+				>> s_similarityEncouraged = 3
+			4.  The group members are strongly encouraged to shed their individual identity or reduce it, or to be very similar to other members in the group
+				>> s_similarityEncouraged = 4
+				
+		>> scoreNamesAndValues.add(["The group discourages members from being individualistic", s_similarityEncouraged])
+
+	*group
+		*if: not s_futurePredictions	
+			>> questionNum = questionNum + 1
+			*Question {questionNum} of {numberOfCriteriaQuestions}*
+		--19
+		*question: The group members share uncommon predictions about the future
+			0. Group members' predictions about critical future events don't differ from those of the surrounding culture
+				>> s_futurePredictions = 0
+			1. 
+				>> s_futurePredictions = 1
+			2.
+				>> s_futurePredictions = 2
+			3.
+				>> s_futurePredictions = 3
+			4. All or nearly all group members believe that specific very important or calamitous events will occur in the future that most people in the surrounding culture do not believe are likely (e.g., the end of the world, the destruction of humankind, a great war, the saving of the world, the revealing of aliens, or god’s return or a resurrection)
+				>> s_futurePredictions = 4
+
+		>> scoreNamesAndValues.add(["The group members share uncommon predictions about the future", s_futurePredictions])
+
+	*group
+		*if: not s_monetaryContributions
+			>> questionNum = questionNum + 1
+			*Question {questionNum} of {numberOfCriteriaQuestions}*
+		--14
+		*question: Large monetary contributions are expected
+			0. The group members are not asked to contribute more money to the group than is typical of groups of that kind (e.g., no money at all for businesses, including no forgone wages, and at maximum ten percent of income for religious organizations)
+				>> s_monetaryContributions = 0
+			1.
+				>> s_monetaryContributions = 1
+			2.
+				>> s_monetaryContributions = 2
+			3.
+				>> s_monetaryContributions = 3
+			4. The group members give all or almost all of their money to the group, or work long hours for the group with no pay (or for pay far below the market prices in the country where work is performed)
+				>> s_monetaryContributions = 4
+				
+		>> scoreNamesAndValues.add(["Large monetary contributions are expected", s_monetaryContributions])
+
+
+	*group
+		*if: not s_timeContributions
+			>> questionNum = questionNum + 1
+			*Question {questionNum} of {numberOfCriteriaQuestions}*
+		--13
+		*question: Large contributions of time are expected
+			0. The group members are not asked to contribute more time to the group than is typical of groups of that kind (e.g., a 40-hour work week for businesses or a few hours per month for unpaid volunteer positions)
+				>> s_timeContributions = 0
+			1.
+				>> s_timeContributions = 1
+			2.
+				>> s_timeContributions = 2
+			3.
+				>> s_timeContributions = 3
+			4. The group members are told or generally believe that it is important that they put all or nearly all of their time into the group (or towards activities that benefit the group)
+				>> s_timeContributions = 4
+				
+		>> scoreNamesAndValues.add(["Large contributions of time are expected", s_timeContributions])
+
+
+	*group	
+		*if: not s_acceptPractices
+			>> questionNum = questionNum + 1
+			*Question {questionNum} of {numberOfCriteriaQuestions}*
+		--17
+		*question: Practices that would be considered unethical by many in the surrounding culture
+			0. The group does not engage in, defend, or endorse any practices that the surrounding culture (outside of the group) would view as unethical
+				>> s_acceptPractices = 0
+			1. 
+				>> s_acceptPractices = 1
+			2.
+				>> s_acceptPractices = 2
+			3.
+				>> s_acceptPractices = 3
+			4. The group engages in, defends, or endorses practices that most people in the surrounding culture would view as highly unethical
+				>> s_acceptPractices = 4
+				
+				
+		>> scoreNamesAndValues.add(["Practices that would be considered unethical by many in the surrounding culture", s_acceptPractices])
+
+
+	*group
+		*if: not s_nontypicalPractices
+			>> questionNum = questionNum + 1
+			*Question {questionNum} of {numberOfCriteriaQuestions}*
+		--5
+		*question: The group has non-typical practices
+			0. The group doesn't engage in any practices that would be viewed as unusual by the surrounding culture (e.g., their practices are not unusual because they act like members of a typical non-profit, business, or club in the area)
+				>> s_nontypicalPractices = 0
+			1. 
+				>> s_nontypicalPractices = 1
+			2.
+				>> s_nontypicalPractices = 2
+			3.
+				>> s_nontypicalPractices = 3
+			4. Most or all of the group members engage in a shared set of practices that most people outside of the group from the surrounding culture would view as very unusual (such as wearing similar clothing to each other that is very different than the ordinarily worn clothing, engaging in dance, meditation, worship or ritual practices that most others in the surrounding society would find very odd, unusual therapeutic or psychological practices, unusual usages of words or phrases, unusual sexual practices, unusual management or business practices, etc.)
+				>> s_nontypicalPractices = 4
+				
+		>> scoreNamesAndValues.add(["The group has non-typical practices", s_nontypicalPractices])
+
+
+	*group
+		*if: not s_selfSacrifice
+			>> questionNum = questionNum + 1
+			*Question {questionNum} of {numberOfCriteriaQuestions}*
+		--15
+		*question: Self-sacrifice is expected
+			0. The group members are not expected to suffer for the benefit of the group beyond what is expected in typical organizations of the same kind (e.g., doing some normal work tasks that they may happen to dislike)
+				>> s_selfSacrifice = 0
+			1. 
+				>> s_selfSacrifice = 1
+			2.
+				>> s_selfSacrifice = 2
+			3.
+				>> s_selfSacrifice = 3
+			4. The group members are told or believe that they should be willing to undergo tremendous suffering or great hardship on behalf of (or in service to) the group
+				>> s_selfSacrifice = 4
+				
+				
+		>> scoreNamesAndValues.add(["Self-sacrifice is expected", s_selfSacrifice])
+	
+				
+	*group
+		*if: not s_outsidersWary	
+			>> questionNum = questionNum + 1
+			*Question {questionNum} of {numberOfCriteriaQuestions}*
+		--26
+		*question: The group is viewed negatively by unconnected non-members who know about its activities
+			0. Most people from the surrounding culture who are not members of the group and not connected to it but that know about the group's activities and behaviors have neutral or positive feelings about the group
+				>> s_outsidersWary = 0
+			1. 
+				>> s_outsidersWary = 1
+			2.
+				>> s_outsidersWary = 2
+			3.
+				>> s_outsidersWary = 3
+			4. Most people from the surrounding culture who are not members of the group and not connected to it but that know about the group's activities and behaviors have negative feelings about the group or view the group with wariness or concern
+				>> s_outsidersWary = 4
+				
+				
+		>> scoreNamesAndValues.add(["The group is viewed negatively by unconnected non-members who know about its activities", s_outsidersWary])
+
+
+	*group
+		*if: not s_tiesDiscouraged
+			>> questionNum = questionNum + 1
+			*Question {questionNum} of {numberOfCriteriaQuestions}*
+		--9
+		*question: Close ties with non-members are discouraged
+			0. All or nearly all group members maintain strong ties with many people outside of the group, and non-group members are respected (not put down for not being members), and there is no general social pressure to weaken ties with non-group members
+				>> s_tiesDiscouraged = 0
+			1. 
+				>> s_tiesDiscouraged = 1
+			2.
+				>> s_tiesDiscouraged = 2
+			3.
+				>> s_tiesDiscouraged = 3
+			4. Maintaining strong relationships with non-group members is forbidden or strongly discouraged (with the possible exception of it being encouraged as a means of recruiting new members), or non-group members are viewed as fundamentally inferior, bad, stupid, or not worth associating with, or strong relationships with family members who are not part of the group are discouraged
+				>> s_tiesDiscouraged = 4
+				
+		>> scoreNamesAndValues.add(["Close ties with non-members are discouraged", s_tiesDiscouraged])
+
+	*group		
+		*if: not s_leaversShunned
+			>> questionNum = questionNum + 1
+			*Question {questionNum} of {numberOfCriteriaQuestions}*
+		--11
+		*question: Contact with former members is discouraged or former members are deeply judged
+			0. Group members often stay on positive terms with and in regular contact with former group members, and the choice of former group members to leave is respected, and a person leaving is not viewed as substantially negative or deeply judged or viewed as tragic
+				>> s_leaversShunned = 0
+			1. 
+				>> s_leaversShunned = 1
+			2.
+				>> s_leaversShunned = 2
+			3.
+				>> s_leaversShunned = 3
+			4. It is forbidden or strongly encouraged not to associate with former group members, or former group members are generally believed to all be bad, worthless, stupid, lost, or evil, or members leaving is viewed as tragic
+				>> s_leaversShunned = 4
+				
+		>> scoreNamesAndValues.add(["Contact with former members is discouraged or former members are deeply judged", s_leaversShunned])
+		
+
+
+
+
+>> cultSumScoreUnweighted = s_informationWithheld + s_groupSpecial + s_importantKnowledge + s_informationDiscouraged + s_confusionsUnanswered + s_similarityEncouraged + s_futurePredictions + s_monetaryContributions + s_timeContributions + s_acceptPractices + s_nontypicalPractices + s_selfSacrifice + s_outsidersWary + s_tiesDiscouraged + s_leaversShunned
+
+>> cultSumScoreUnweighted0To100 = 100*cultSumScoreUnweighted/(4*numberOfCriteriaQuestions)
+
+
+Before we give you the score based on our "is it a cult" assessment, we want to know what you think about this group.
+
+*question: On a scale from 0% (not at all a cult) to 100% (wholly a cult), where would you rate this group, community or organization?
+	*type: slider
+	*before: 0% a cult
+	*after: 100% a cult
+	*save: cultRatingPost
+	
+You gave this group a rating of {cultRatingPost}% cult.
+
+*question: Please explain why you gave it the rating that you did - what attributes do you think make it cult-like and/or not cult-like?
+	*type: paragraph
+
+-- *question: On average, how beneficial or harmful do you think this group, community or organization is for *its members*?
+-- 	Very beneficial to its members
+-- 		>> benefitOrHarmToItsMembers = 3
+-- 	Quite beneficial to its members
+-- 		>> benefitOrHarmToItsMembers = 2
+-- 	Somewhat beneficial to its members
+-- 		>> benefitOrHarmToItsMembers = 1
+-- 	Neutral for its members
+-- 		>> benefitOrHarmToItsMembers = 0
+-- 	Somewhat harmful to its members
+-- 		>> benefitOrHarmToItsMembers = -1
+-- 	Quite harmful to its members
+-- 		>> benefitOrHarmToItsMembers = -2
+-- 	Very harmful to its members
+-- 		>> benefitOrHarmToItsMembers = -3
+
+-- *question: How beneficial or harmful do you think this group, community or organization is for *the world at large* (not including its impact on its members)?
+-- 	Very beneficial to the world
+-- 		>> benefitOrHarmToTheWorld = 3
+-- 	Quite beneficial to the world
+-- 		>> benefitOrHarmToTheWorld = 2
+-- 	Somewhat beneficial to the world
+-- 		>> benefitOrHarmToTheWorld = 1
+-- 	Neutral for the world
+-- 		>> benefitOrHarmToTheWorld = 0
+-- 	Somewhat harmful to the world
+-- 		>> benefitOrHarmToTheWorld = -1
+-- 	Quite harmful to the world
+-- 		>> benefitOrHarmToTheWorld = -2
+-- 	Very harmful to the world
+-- 		>> benefitOrHarmToTheWorld = -3
+
+
+--===========================[    EMAILED REPORT    ]=========================================
+
+-- Use the code below if your program sends the user an emailed report
+-- Remember to set up Mailchimp and Mailgun as services
+-- Instructions in the launch checklist: https://docs.google.com/spreadsheets/d/13Cpyv2LKDNysAvvoAX1LJ_0Sa_j_uGQxsZtwb5vBHD0
+
+-- [START EMAILED REPORT CODE]
+*trigger: changePage
+	*send: {"page" -> "emailed_report_strong_subscribe"}
+
+
+>> inputCollection = scoreNamesAndValues
+>> collectionVariableName = "scoreNamesAndValues"
+*program: Pass collection in URL parameters
+>> scoreNamesAndValues_report = addToURLParameters
+
+
+-- See this doc for guidance on creating report links: https://docs.google.com/document/d/1e90F9wpOBDvpWp0oOiv8xW8Yw77dZHhihd2fVkCr3TI/edit
+
+>>reportlink="https://www.guidedtrack.com/programs/omt3zpk/run?groupName={groupName}&cultSumScoreUnweighted0To100={cultSumScoreUnweighted0To100}&cultRatingPost={cultRatingPost}&currentGroupMember={currentGroupMember}&adjacentToTheGroup={adjacentToTheGroup}&{scoreNamesAndValues_report}&from_email=1"
+
+>>reportLink = reportlink
+
+-- All new tools should have a report link.
+
+
+*if: not CT_programMode = "positly study"
+	
+	*program: MailChimp - Subscribe - quick emailed report
+
+-- We don't sign Positly study participants up to our newsletter	
+*if: CT_programMode = "positly study"
+	
+	*header: Optional emailed report
+	
+	This is *completely optional* but, if you choose, you can have your personal report emailed to you. Either way, you can view your report in your browser in the next couple of pages.
+	
+	*question: Would you like to provide your email address so that we can email you your report?
+		*tip: In accordance with the terms of service, we won't use your email for anything other than sending you your report.
+		No thanks
+			>> positlyEmail = 0
+			>> theirEmail = ""
+		I'll provide my email
+			>> positlyEmail = 1
+
+	*if: positlyEmail = 1
+		*question: Please enter your email address so we can email your customized report based on your answers.
+			*tip: If you have changed your mind and would prefer not to receive your report by email, leave the box blank. Either way, you can view your report in your browser. When you enter your email address, you should receive your custom report via email within minutes, but in periods of peak traffic it could take hours.
+			*blank
+			*save: theirEmail
+
+
+*if: theirEmail and not theirEmail = ""
+	*email
+		*to: {theirEmail}
+		*subject: Clearer Thinking 'Is It A Cult?' assessment report
+		*body
+			Thank you for using the Cult Assessment Tool by Clearer Thinking!
+			
+			[Click here to view all of your results|{reportlink}].
+			
+			/For more tools, tests, and teachings to help you change your habits, make better decisions, and achieve your goals, check out our new exercises on/ [ClearerThinking.org|https://www.clearerthinking.org/tools].
+				
+*if: not CT_programMode = "positly study"
+	*program: MailChimp - beta tester and user interview sign up
+
+-- ======================= [END EMAILED REPORT CODE] =======================
+
+
+
+*program: Is it a cult? - Report
+
+
+
+--===========================[    END OF PROGRAM    ]=========================================
+
+*if: CT_programMode = "live"
+	*program: Class assignment reporting program
+
+
+*header: Thank you for using our tool, {currentProgramName}!
+
+*share
+
+
+*if: CT_programMode = "live" or CT_programMode = "development"
+	*program: ClearerThinking Course Feedback
+
+	-- For this to work, you'll need to add CTProgramsAirtable as a service
+	-- See instructions: https://docs.google.com/spreadsheets/d/13Cpyv2LKDNysAvvoAX1LJ_0Sa_j_uGQxsZtwb5vBHD0/edit#gid=0&range=C16
+	*program: Clearer Thinking - Run before credits hook
+
+*trigger: changePage
+	*send: {"page" -> "credits_page"}
+
+*header: Credits
+*Program created by*:
+[Spencer Greenberg|http://www.spencergreenberg.com]
+
+*Written by*:
+[Spencer Greenberg|http://www.spencergreenberg.com]
+
+*Edited by*
+Travis Manuel
+
+*html
+	<br>
+	
+--========================[    POST-MODULE FEEDBACK    ]=======================================
+
+*if: CT_programMode = "positly study"
+	*button: Give feedback
+	
+	*program: feedback from mechanical turk workers post-program
+	*program: EndOfActivityButton
+
+*if: CT_programMode = "beta test"
+	*program: Beta Tester Feedback
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	

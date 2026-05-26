@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:clearerthinking.org)",
+      "WebFetch(domain:www.clearerthinking.org)",
+      "WebSearch",
+      "WebFetch(domain:programs.clearerthinking.org)",
+      "WebFetch(domain:replications.clearerthinking.org)",
+      "Bash(cp:*)",
+      "Bash(ls:*)"
+    ]
+  }
+}
